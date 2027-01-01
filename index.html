@@ -44,7 +44,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 const $=s=>document.querySelector(s),stage=$('#stage'),cv=$('#fx'),cx=cv.getContext('2d');
 let W,H;function size(){W=Math.min(innerWidth,innerHeight*.75);H=W/.75;stage.style.width=W+'px';stage.style.height=H+'px';stage.style.fontSize=W/100+'px';const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',size);size();
-const q=new URLSearchParams(location.search),code=location.search.slice(1).split('&')[0],CODES={a1:'鎮城老師',a2:'秀妃主委',f1:'Juliette & Jessica',f2:'Jenny姐姐',a3:'健銘科長'},name=(q.get('name')||(Object.prototype.hasOwnProperty.call(CODES,code)?CODES[code]:'貴賓')).slice(0,24),from=(q.get('from')||'Mia').slice(0,20);
+const q=new URLSearchParams(location.search),code=location.search.slice(1).split('&')[0],CODES={a1:'鎮城老師',a2:'秀妃主委',f1:'Juliette & Jessica',f2:'Jenny姐姐',a3:'健銘科長',a4:'佳亭股長'},name=(q.get('name')||(Object.prototype.hasOwnProperty.call(CODES,code)?CODES[code]:'貴賓')).slice(0,24),from=(q.get('from')||'Mia').slice(0,20);
 $('#l1').textContent='親愛的【'+name+'】';$('#l1').style.fontSize=Math.min(5,66/(name.length+5))+'em';$('#l4').textContent=from;
 /* 聲音：全部即時合成 */
 let ac,out,noise,mute=false,music=null,mus,boomBuf=[],rocketBuf=null;
